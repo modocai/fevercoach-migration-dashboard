@@ -88,6 +88,25 @@ class MetricTests(unittest.TestCase):
         self.assertNotIn('본문 텍스트 일치</h3>', html)
         self.assertNotIn('이미지 파일 일치</h3>', html)
 
+    def test_image_delivery_is_separate_from_official_score_and_public_fields_are_limited(self):
+        from public_content import public_content
+        report = self.report
+        report['source_sitemap'] = 'https://old.test/sitemap.xml'
+        for row in report['results']:
+            row.update(text_score=row['score'], image_score=0)
+        report['results'][0]['source_url'] = 'https://old.test/post/example'
+        counts = dict(articles=1, occurrences=2, identical=0, different=2, unpaired=0,
+                      unverified=0, invalid_source=0, author_photo_gaps=1, target_files=2, valid_target_files=2)
+        report['image_delivery'] = {**counts, 'local_file': 'private'}
+        public = public_content(report)
+        self.assertEqual(public['image_delivery'], counts)
+        self.assertEqual(public['percentage'], 50)
+        self.assertIn('표시 파일이 다른 경우 2회', render_content(public))
+        for key, bad in [('articles', 2), ('different', 3), ('valid_target_files', 4),
+                         ('author_photo_gaps', 2), ('unpaired', False)]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                public_content({**report, 'image_delivery': {**counts, key: bad}})
+
     def test_failure_links_escape_text_and_reject_unsafe_schemes(self):
         self.report['results'][2].update(source_url='https://old.test/<script>',
                                         target_url='javascript:alert(1)', error='<img src=x>')

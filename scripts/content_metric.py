@@ -6,6 +6,23 @@ from urllib.parse import urlsplit
 from dashboard_data import safe_url
 
 
+def image_delivery(report):
+    data = report.get('image_delivery')
+    if data is None:
+        return None
+    fields = ('articles', 'occurrences', 'identical', 'different', 'unpaired',
+              'unverified', 'invalid_source', 'author_photo_gaps', 'target_files', 'valid_target_files')
+    if not isinstance(data, dict) or any(type(data.get(k)) is not int or data[k] < 0 for k in fields):
+        raise ValueError('Invalid image delivery counts')
+    successful_articles = sum(r['status'] == 'ok' and '/post/' in urlsplit(r['source_url']).path
+                              for r in report['results'])
+    if (data['articles'] > successful_articles or data['author_photo_gaps'] > data['articles']
+            or data['valid_target_files'] > data['target_files']
+            or sum(data[k] for k in ('identical', 'different', 'unpaired', 'unverified', 'invalid_source')) != data['occurrences']):
+        raise ValueError('Inconsistent image delivery counts')
+    return {key: data[key] for key in fields}
+
+
 def validate_report(report):
     if report['status'] in ('unmeasured', 'not_deployed'):
         return
@@ -36,6 +53,7 @@ def validate_report(report):
         raise ValueError('Score sum mismatch')
     if not math.isclose(report['percentage'], score_sum / total * 100, abs_tol=0.00001):
         raise ValueError('Percentage mismatch')
+    image_delivery(report)
 
 
 def render_breakdown(report):
@@ -55,6 +73,19 @@ def render_breakdown(report):
     cards.append(f'<article class="metric"><h3>이번 측정 범위</h3><strong class="num">블로그 {posts:,}개</strong>'
                  f'<small>기타 페이지·프로필 {total - posts:,}개. 원본 사이트맵에 나온 URL 기준이며 CMS 전체 글 수와 다를 수 있습니다.</small></article>')
     result = '<div class="metric-grid" aria-label="콘텐츠 비교 세부 결과">' + ''.join(cards) + '</div>'
+    images = image_delivery(report)
+    if images:
+        result += (
+            '<details><summary>실제 이미지 파일과 누락 항목 확인</summary>'
+            f'<p>비교에 성공한 페이지에서 새 사이트가 참조한 고유 이미지 파일 '
+            f'{images["target_files"]:,}개 중 {images["valid_target_files"]:,}개가 유효한 이미지로 응답했습니다.</p>'
+            f'<p>블로그 글 {images["articles"]:,}개의 Wix 본문 이미지 {images["occurrences"]:,}회 중 '
+            f'표시 파일이 동일한 경우 {images["identical"]:,}회, 같은 자산에 연결되지만 표시 파일이 다른 경우 '
+            f'{images["different"]:,}회, 대응하는 참조를 찾지 못한 경우 {images["unpaired"]:,}회, '
+            f'Wix 원본 주소 오류 {images["invalid_source"]:,}회, 확인 보류 {images["unverified"]:,}회였습니다.</p>'
+            f'<p>Wix에 작성자 사진 정보가 있고 새 글에 사진 요소가 없는 글은 '
+            f'{images["author_photo_gaps"]:,}개였습니다. 작성자 사진은 위 본문 이미지 수에서 제외됩니다.</p>'
+            '<p class="note">파일 응답과 본문의 참조를 검사했습니다. 화면 배치와 기기별 노출은 별도 확인 대상입니다.</p></details>')
     if failures:
         links = []
         for row in failures[:20]:
