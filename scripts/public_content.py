@@ -2,7 +2,7 @@
 import math
 from urllib.parse import urlsplit
 
-from content_metric import validate_report
+from content_metric import image_delivery, validate_report
 from dashboard_data import require, timestamp
 
 ERROR_CODES = {
@@ -34,6 +34,9 @@ def public_content(report):
                   target_base_url=public_url(report['target_base_url']),
                   total_urls=report['total_urls'], score_sum=report['score_sum'],
                   percentage=report['percentage'], results=[])
+    delivery = image_delivery(report)
+    if delivery is not None:
+        result['image_delivery'] = delivery
     for row in report['results']:
         item = {key: row[key] for key in ('status', 'score', 'text_score', 'image_score')}
         for key in ('text_score', 'image_score'):
