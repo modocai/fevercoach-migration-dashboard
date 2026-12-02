@@ -103,7 +103,7 @@ def render_breakdown(report):
 
 def render_content(report):
     validate_report(report)
-    intro = '<section class="panel" id="content-completion" aria-label="콘텐츠 이관 완성률"><h2>콘텐츠 이관 완성률</h2>'
+    intro = '<section class="panel" id="content-completion" aria-label="이전 콘텐츠 비교 기록"><h2>이전 콘텐츠 비교 기록</h2>'
     if report['status'] == 'not_deployed':
         return intro + '<div class="big content-score">0<small>%</small></div><p class="note">새 사이트 배포 전 · 배포 후 전체 URL의 텍스트·이미지를 비교합니다.</p></section>'
     if report['status'] == 'unmeasured':
