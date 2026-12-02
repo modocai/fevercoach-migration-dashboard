@@ -1,0 +1,126 @@
+{
+  "homes": {
+    "/": {
+      "checked_at": "2026-12-02T20:40:26+00:00",
+      "route": "pass",
+      "title": "fix",
+      "description": "fix",
+      "image": "fix",
+      "canonical": "pass",
+      "hreflang": "fix"
+    },
+    "/es": {
+      "checked_at": "2026-12-02T20:40:26+00:00",
+      "route": "pass",
+      "title": "fix",
+      "description": "fix",
+      "image": "fix",
+      "canonical": "pass",
+      "hreflang": "fix"
+    },
+    "/fr": {
+      "checked_at": "2026-12-02T20:57:19+00:00",
+      "route": "fix",
+      "title": "unknown",
+      "description": "unknown",
+      "image": "unknown",
+      "canonical": "unknown",
+      "hreflang": "unknown"
+    },
+    "/ko": {
+      "checked_at": "2026-12-02T20:40:26+00:00",
+      "route": "pass",
+      "title": "pass",
+      "description": "pass",
+      "image": "fix",
+      "canonical": "pass",
+      "hreflang": "fix"
+    },
+    "/vi": {
+      "checked_at": "2026-12-02T21:06:13+00:00",
+      "route": "fix",
+      "title": "unknown",
+      "description": "unknown",
+      "image": "unknown",
+      "canonical": "unknown",
+      "hreflang": "unknown"
+    },
+    "/zh": {
+      "checked_at": "2026-12-02T21:06:20+00:00",
+      "route": "fix",
+      "title": "unknown",
+      "description": "unknown",
+      "image": "unknown",
+      "canonical": "unknown",
+      "hreflang": "unknown"
+    }
+  },
+  "blog_count": 4090,
+  "sitemap_count": 1376,
+  "sitemap_sha256": "a68ed6cd96e9c81010de6b63a6947ee1bfa06d06d6b67a139e1a07c5fc41eae0",
+  "unavailable_sources": 0,
+  "start": "2026-12-02T20:40:26+00:00",
+  "end": "2026-12-02T21:06:42+00:00",
+  "totals": {
+    "route": {
+      "pass": 3796,
+      "fix": 244,
+      "unknown": 50
+    },
+    "title": {
+      "pass": 3845,
+      "unknown": 244,
+      "fix": 1
+    },
+    "description": {
+      "pass": 3846,
+      "unknown": 244
+    },
+    "image": {
+      "fix": 3838,
+      "unknown": 244,
+      "na": 8
+    },
+    "canonical": {
+      "pass": 3846,
+      "unknown": 244
+    },
+    "hreflang": {
+      "pass": 1519,
+      "unknown": 349,
+      "fix": 2222
+    }
+  },
+  "examples": {
+    "route": [
+      "/es/post/alta-por-neumonia-radiografia-sin-mejoria",
+      "/es/post/analisis-sangre-petequias-fractura-ninos",
+      "/es/post/antipireticos-fiebre-bebe-solo-rinon",
+      "/es/post/bebe-duerme-mucho-de-repente",
+      "/es/post/child-swallowed-button-battery-what-to-do-es"
+    ],
+    "title": [
+      "/post/a-caregiver-s-guide-for-when-a-child-has-a-fever-but-no-thermometer-is-available"
+    ],
+    "description": [],
+    "image": [
+      "/es/post/a-que-hora-dar-antibiotico-noche-bebe",
+      "/es/post/abrir-capsula-ramnos-ninos",
+      "/es/post/acción-requerida-complete-la-migración-de-su-cuenta-antes-del-25-de-enero",
+      "/es/post/acetaminofen-reenvasado-dos-meses-seguro",
+      "/es/post/adenoides-agrandadas-ninos-pueden-reducirse"
+    ],
+    "canonical": [],
+    "hreflang": [
+      "/es/post/aislar-hermanos-influenza-a",
+      "/es/post/aliviar-congestion-vsr-ninos-nebulizador-salino",
+      "/es/post/alternar-antitermicos-estomago-vacio-influenza-ninos",
+      "/es/post/alternar-ibuprofeno-paracetamol-fiebre-ninos",
+      "/es/post/antibioticos-estomatitis-infantil-fiebre-cdiff"
+    ]
+  },
+  "target_http": {
+    "200": 3846,
+    "404": 244
+  }
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "section": "header",
+    "path": "/",
+    "devices": {
+      "mobile": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:08.133Z",
+        "note": "로고가 작고 오른쪽에 언어 메뉴가 표시됩니다."
+      },
+      "desktop": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:33.936Z",
+        "note": "스토어 배지가 원본보다 크고 오른쪽 끝 배치가 다릅니다."
+      }
+    }
+  },
+  {
+    "section": "home-en",
+    "path": "/",
+    "devices": {
+      "mobile": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:08.133Z",
+        "note": "스토어 배지가 세로로 쌓여 첫 화면에서 보이는 내용이 달라집니다."
+      },
+      "desktop": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:33.936Z",
+        "note": "원본에서 제목 오른쪽에 있는 앱 화면이 새 홈에서는 제목 아래에 배치됩니다."
+      }
+    }
+  },
+  {
+    "section": "home-es",
+    "path": "/es",
+    "devices": {
+      "mobile": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:09.920Z",
+        "note": "스토어 배지가 세로로 쌓여 첫 화면에서 보이는 내용이 달라집니다."
+      },
+      "desktop": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:35.720Z",
+        "note": "원본에서 제목 오른쪽에 있는 앱 화면이 새 홈에서는 제목 아래에 배치됩니다."
+      }
+    }
+  },
+  {
+    "section": "home-ko",
+    "path": "/ko",
+    "devices": {
+      "mobile": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:11.882Z",
+        "note": "스토어 배지가 세로로 쌓여 첫 화면에서 보이는 내용이 달라집니다."
+      },
+      "desktop": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:37.599Z",
+        "note": "원본에서 제목 오른쪽에 있는 앱 화면이 새 홈에서는 제목 아래에 배치됩니다."
+      }
+    }
+  },
+  {
+    "section": "video-en",
+    "path": "/post/knocked-out-tooth-kids",
+    "devices": {
+      "mobile": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:16.725Z",
+        "note": "새 글은 영상 아래에 YouTube 링크가 보이고, Wix 캡처에서는 플레이어 자리가 비어 있습니다."
+      },
+      "desktop": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:41.022Z",
+        "note": "새 글은 영상 아래에 YouTube 링크가 보이고, Wix 캡처에서는 플레이어 자리가 비어 있습니다."
+      }
+    }
+  },
+  {
+    "section": "image-en",
+    "path": "/post/child-flu-shot-runny-nose",
+    "devices": {
+      "mobile": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:21.332Z",
+        "note": "같은 본문 이미지가 뜨지만 질문 제목의 굵기와 이미지 앞뒤 간격이 다릅니다."
+      },
+      "desktop": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:44.317Z",
+        "note": "같은 본문 이미지가 뜨지만 질문 제목의 굵기와 이미지 앞뒤 간격이 다릅니다."
+      }
+    }
+  },
+  {
+    "section": "video-es",
+    "path": null,
+    "devices": {
+      "mobile": {
+        "status": "unknown",
+        "at": null,
+        "note": ""
+      },
+      "desktop": {
+        "status": "unknown",
+        "at": null,
+        "note": ""
+      }
+    }
+  },
+  {
+    "section": "image-es",
+    "path": "/es/post/vacuna-gripe-mocos-rinitis-alergica",
+    "devices": {
+      "mobile": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:25.759Z",
+        "note": "같은 본문 이미지가 뜨지만 질문 제목의 굵기와 이미지 앞뒤 간격이 다릅니다."
+      },
+      "desktop": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:47.693Z",
+        "note": "같은 본문 이미지가 뜨지만 질문 제목의 굵기와 이미지 앞뒤 간격이 다릅니다."
+      }
+    }
+  },
+  {
+    "section": "video-ko",
+    "path": null,
+    "devices": {
+      "mobile": {
+        "status": "unknown",
+        "at": null,
+        "note": ""
+      },
+      "desktop": {
+        "status": "unknown",
+        "at": null,
+        "note": ""
+      }
+    }
+  },
+  {
+    "section": "image-ko",
+    "path": "/ko/post/아이-콧물-독감-예방접종-기준",
+    "devices": {
+      "mobile": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:30.174Z",
+        "note": "같은 본문 이미지가 뜨지만 질문 제목의 굵기와 이미지 앞뒤 간격이 다릅니다."
+      },
+      "desktop": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:51.061Z",
+        "note": "같은 본문 이미지가 뜨지만 질문 제목의 굵기와 이미지 앞뒤 간격이 다릅니다."
+      }
+    }
+  },
+  {
+    "section": "footer",
+    "path": "/",
+    "devices": {
+      "mobile": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:08.133Z",
+        "note": "링크 열의 간격과 하단 저작권 영역 높이가 다릅니다."
+      },
+      "desktop": {
+        "status": "fix",
+        "at": "2026-12-02T20:39:33.936Z",
+        "note": "상단 곡선과 링크 열의 세로 위치가 다릅니다."
+      }
+    }
+  }
+]
