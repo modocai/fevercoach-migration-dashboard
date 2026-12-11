@@ -78,6 +78,9 @@ def seo_review():
                       for s in ('pass', 'fix', 'unknown', 'na')) + '</tr>')
     parts.append('</tbody></table></div><p class="note">응답이 없거나 같은 이미지인지 판별할 수 없는 경우는 미확인입니다. '
                  'Wix가 자기 주소만 선언한 글은 해당 없음, 원본 번역 정보가 비어 있으면 미확인입니다. 양쪽 모두 공유 이미지가 없는 경우도 해당 없음입니다.</p>')
+    if report.get('canonical_evidence_pending'):
+        parts.append('<p class="note">12월 2일 자료의 canonical 판정은 재수집 대기 중입니다. '
+                     'Wix와 새 사이트의 canonical 원본 값을 다시 확인할 때까지 미확인으로 표시합니다.</p>')
     parts.append('<p class="note">최근 28일 Search Console 페이지별 클릭 순위는 자료 대기 중입니다. '
                  '아래에는 항목마다 주소순으로 최대 5개를 표시합니다.</p>')
     for key, paths in report['examples'].items():

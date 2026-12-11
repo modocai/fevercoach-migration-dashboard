@@ -125,7 +125,11 @@ def assess(row, pages):
         # A changed heading alone does not prove a different article was served.
     out['title'] = verdict(bool(old['title']) and old['title'] == new['title'])
     out['description'] = verdict(old['description'] == new['description'])
-    out['canonical'] = verdict(new['canonical'] == new['path'])
+    canonical_is_self_referencing = bool(new['canonical']) and new['canonical'] == new['path']
+    if not canonical_is_self_referencing:
+        out['canonical'] = 'fix'
+    elif old.get('canonical'):
+        out['canonical'] = verdict(new['canonical'] == old['canonical'])
     if not old['image'] and not new['image']:
         out['image'] = 'na'
     elif not old['image'] or not new['image']:

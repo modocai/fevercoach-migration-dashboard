@@ -40,6 +40,26 @@ class SiteReviewTests(unittest.TestCase):
     def test_canonical_only_accepts_exact_production_origin(self):
         self.assertIsNone(route('https://www.fevercoach.us.example.org/post/x', 'https://www.fevercoach.us'))
 
+    def test_canonical_requires_wix_target_and_final_path_to_agree(self):
+        moved = '/post/moved'
+        cases = [
+            ('same address', self.path, {}, 'pass'),
+            ('Wix canonical differs', moved, {}, 'fix'),
+            ('redirect changes Wix canonical', self.path,
+             {'redirects': [301], 'path': moved, 'canonical': moved}, 'fix'),
+            ('redirect preserves Wix canonical', moved,
+             {'redirects': [308], 'path': moved, 'canonical': moved}, 'pass'),
+            ('final path differs', self.path,
+             {'redirects': [301], 'path': moved}, 'fix'),
+            ('Wix canonical unavailable', None, {}, 'unknown'),
+            ('new canonical unavailable', self.path, {'canonical': None}, 'fix'),
+        ]
+        for label, original, edits, expected in cases:
+            with self.subTest(label=label):
+                row = dict(self.row, wix=dict(self.page, canonical=original),
+                           new=dict(self.row['new'], **edits))
+                self.assertEqual(assess(row, {})['canonical'], expected)
+
     def test_saved_blog_ledger_matches_displayed_totals_and_error_examples(self):
         report = read_json(ROOT / 'data/seo-review.json')
         with (ROOT / 'docs/blog-seo-results.csv').open(encoding='utf-8') as stream:

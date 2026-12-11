@@ -6,7 +6,7 @@
       "title": "fix",
       "description": "fix",
       "image": "fix",
-      "canonical": "pass",
+      "canonical": "unknown",
       "hreflang": "fix"
     },
     "/es": {
@@ -15,7 +15,7 @@
       "title": "fix",
       "description": "fix",
       "image": "fix",
-      "canonical": "pass",
+      "canonical": "unknown",
       "hreflang": "fix"
     },
     "/fr": {
@@ -33,7 +33,7 @@
       "title": "pass",
       "description": "pass",
       "image": "fix",
-      "canonical": "pass",
+      "canonical": "unknown",
       "hreflang": "fix"
     },
     "/vi": {
@@ -82,8 +82,7 @@
       "na": 8
     },
     "canonical": {
-      "pass": 3846,
-      "unknown": 244
+      "unknown": 4090
     },
     "hreflang": {
       "pass": 1519,
@@ -122,5 +121,6 @@
   "target_http": {
     "200": 3846,
     "404": 244
-  }
+  },
+  "canonical_evidence_pending": true
 }
