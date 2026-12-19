@@ -8,12 +8,13 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from dashboard_data import (ROOT, require, timestamp, validate_snapshot, project_wix)
 from sync_github import FetchError, GitHub
 from public_content import public_content
+from site_review import REVIEW_IMAGES
 
 BASE = "https://modocai.github.io/fevercoach-migration-dashboard/"
 MAX_STATE_BYTES = 512 * 1024
 ERRORS = {None, "project_read_permission_required", "not_found", "github_request_failed",
           "invalid_github_response", "invalid_or_unavailable_source", "approved_wix_source_unavailable"}
-FILES = {"index.html", "migration-dashboard.html", "state.json", "manifest.json", "assets/auto-refresh.js", ".nojekyll", "data/content-comparison.json"}
+FILES = {"index.html", "migration-dashboard.html", "state.json", "manifest.json", "assets/auto-refresh.js", ".nojekyll", "data/content-comparison.json"} | REVIEW_IMAGES
 
 
 def canonical(value):
@@ -199,6 +200,12 @@ def write_site(output, state, plan, baselines):
     (output / ".nojekyll").write_text("")
     (output / "assets").mkdir()
     (output / "assets/auto-refresh.js").write_bytes((ROOT / "assets/auto-refresh.js").read_bytes())
+    for name in sorted(REVIEW_IMAGES):
+        src = ROOT / name
+        require(src.is_file() and not src.is_symlink(), "invalid review image")
+        data = src.read_bytes()
+        require(data[:4] == b"RIFF" and data[8:12] == b"WEBP", "invalid review image format")
+        (output / name).write_bytes(data)
     audit_tree(output)
 
 
