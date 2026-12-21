@@ -3,6 +3,7 @@
 Wix → Next.js(Vercel) + Payload(GCP) 이전의 작업 상태, 추출 범위, 기준값과 단계별 검증 근거를 확인합니다.
 
 - [대시보드](https://modocai.github.io/fevercoach-migration-dashboard/)
+- [Wix와 나란히 보기](https://modocai.github.io/fevercoach-migration-dashboard/compare.html)
 - [Project #11](https://github.com/orgs/modocai/projects/11)
 - [웹사이트 계획·Issues](https://github.com/modocai/fevercoach-website)
 

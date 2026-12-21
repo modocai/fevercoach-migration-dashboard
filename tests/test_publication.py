@@ -166,6 +166,8 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual({p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()}, FILES)
             html = (output / "index.html").read_text()
             self.assertEqual(html, (output / "migration-dashboard.html").read_text())
+            self.assertEqual((output / "compare.html").read_bytes(), (ROOT / "compare.html").read_bytes())
+            self.assertIn('href="compare.html"', html)
             self.assertIn(self.state["build_id"], html)
             self.assertIn('assets/auto-refresh.js?v=', html)
             validate_state(read_json(output / "state.json"), PLAN)
