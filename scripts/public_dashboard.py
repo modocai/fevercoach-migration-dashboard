@@ -15,7 +15,7 @@ BASE = "https://modocai.github.io/fevercoach-migration-dashboard/"
 MAX_STATE_BYTES = 512 * 1024
 ERRORS = {None, "project_read_permission_required", "not_found", "github_request_failed",
           "invalid_github_response", "invalid_or_unavailable_source", "approved_wix_source_unavailable"}
-FILES = {"index.html", "migration-dashboard.html", "state.json", "manifest.json", "assets/auto-refresh.js", ".nojekyll", "data/content-comparison.json"} | REVIEW_IMAGES
+FILES = {"index.html", "migration-dashboard.html", "compare.html", "state.json", "manifest.json", "assets/auto-refresh.js", ".nojekyll", "data/content-comparison.json"} | REVIEW_IMAGES
 
 
 def canonical(value):
@@ -204,6 +204,7 @@ def write_site(output, state, plan, baselines):
     (output / "data").mkdir()
     (output / "data/content-comparison.json").write_bytes(canonical(state["content_report"]))
     (output / ".nojekyll").write_text("")
+    (output / "compare.html").write_bytes((ROOT / "compare.html").read_bytes())
     (output / "assets").mkdir()
     (output / "assets/auto-refresh.js").write_bytes((ROOT / "assets/auto-refresh.js").read_bytes())
     for name in sorted(REVIEW_IMAGES):

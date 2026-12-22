@@ -203,7 +203,7 @@ def render(plan, snapshot, baselines, content_report=None):
               + link('https://github.com/orgs/modocai/projects/11', '프로젝트 보드 ↗', 'btn primary')
               + link('https://github.com/modocai/fevercoach-website/issues?q=is%3Aissue+state%3Aopen', 'GitHub 미완료 이슈 ↗', 'btn')
               + link('https://github.com/modocai/fevercoach-website/blob/main/migration-brief.md', '이전 계획 ↗', 'btn')
-              + '<a class="btn" href="#visual-review">화면 검수</a><a class="btn" href="#seo-review">SEO 검수</a><a class="btn" href="#export">추출 현황</a><a class="btn" href="#baselines">기준값·분석</a></nav></header>')
+              + '<a class="btn" href="compare.html">Wix와 나란히 보기</a><a class="btn" href="#visual-review">화면 검수</a><a class="btn" href="#seo-review">SEO 검수</a><a class="btn" href="#export">추출 현황</a><a class="btn" href="#baselines">기준값·분석</a></nav></header>')
     filters = ''.join(f'<button class="filter" data-filter="{state}" aria-pressed="{str(state == "open").lower()}">{label}</button>'
                       for state, label in [("open", "미완료"), ("all", "전체"), *LABELS.items()])
     diagnostic = read_json(ROOT / "docs/image-assets-root-inventory-2026-11-17.summary.json")

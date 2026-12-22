@@ -27,5 +27,7 @@ Static initial content works without JS. Filters hide nonmatching tasks and empt
 Short Korean labels, explicit snapshot date, no unverified completion claims.
 ## Implementation constraints
 Standalone HTML/CSS/JS, no runtime packages, no secrets. Python standard-library scripts generate identical index.html and migration-dashboard.html. Wide tables scroll within a labeled region on narrow screens. Validate desktop/laptop rendering and filtering before publication.
+## Side-by-side page
+`compare.html` frames the live Wix site and the main deployment side by side at one width (320 to 1440px) with linked scrolling and a shareable address. Because it is a separate standalone page, the dashboard's no-network rule still holds for `index.html`. It copies no site content.
 ## Open questions
 Authenticated build-time collection is implemented. Live Project verification requires read access. Missing status stays unknown; failed refresh retains dated prior data. Unmerged Wix evidence is provisional. Gate and GA4 criteria need team review. Collection creates no automatic commits.
