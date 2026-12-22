@@ -8,6 +8,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from dashboard_data import (ROOT, require, timestamp, validate_snapshot, project_wix)
 from sync_github import FetchError, GitHub
 from public_content import public_content
+import preview_metrics
 
 BASE = "https://modocai.github.io/fevercoach-migration-dashboard/"
 MAX_STATE_BYTES = 512 * 1024
@@ -104,21 +105,23 @@ def validate_public_snapshot(snapshot, plan):
     require(public_snapshot(snapshot, plan) == snapshot, "non-public fields in publication")
 
 
-def make_state(snapshot, plan, revision, generation, now, content_report):
+def make_state(snapshot, plan, revision, generation, now, content_report, qa=None):
     require(re.fullmatch(r"[0-9a-f]{40}", revision) is not None, "invalid build revision")
     require(type(generation) is int and generation > 0, "invalid generation")
     timestamp(now)
     state = {"schema_version": 2, "catalog_id": catalog_id(plan), "revision": revision,
              "generation": generation, "generated_at": now, "snapshot": public_snapshot(snapshot, plan), "content_report": public_content(content_report)}
+    if qa is not None:
+        state["qa"] = preview_metrics.validate_history(qa, now)
     return {**state, "build_id": digest(state)}
 
 
 def validate_state(state, plan):
-    require(set(state) == {"schema_version", "catalog_id", "revision", "generation", "generated_at", "snapshot", "content_report", "build_id"},
+    require(set(state) - {"qa"} == {"schema_version", "catalog_id", "revision", "generation", "generated_at", "snapshot", "content_report", "build_id"},
             "unexpected state fields")
     require(state["schema_version"] == 2 and state["catalog_id"] == catalog_id(plan), "incompatible publication")
     validate_public_snapshot(state["snapshot"], plan)
-    expected = make_state(state["snapshot"], plan, state["revision"], state["generation"], state["generated_at"], state["content_report"])
+    expected = make_state(state["snapshot"], plan, state["revision"], state["generation"], state["generated_at"], state["content_report"], state.get("qa"))
     require(expected == state, "publication digest mismatch")
     require(len(canonical(state)) <= MAX_STATE_BYTES, "publication too large")
 
@@ -186,6 +189,9 @@ def write_site(output, state, plan, baselines):
     html = render(plan, state["snapshot"], baselines, state["content_report"])
     require(html.count("</head>") == 1 and html.count("</main>") == 1 and html.count("</body>") == 1,
             "unsupported template structure")
+    require(html.count("</header>") >= 1, "missing dashboard header")
+    html = html.replace("</head>", "<style>" + preview_metrics.CSS + "</style></head>", 1)
+    html = html.replace("</header>", "</header>" + preview_metrics.panel(state.get("qa"), state["generated_at"]), 1)
     html = html.replace("</head>", f'<meta name="dashboard-version" content="{state["build_id"]}">'
                         f'<meta name="dashboard-generation" content="{state["generation"]}"></head>')
     html = html.replace("</main>", '<p id="auto-update-status" class="notice" role="status" hidden></p></main>')
