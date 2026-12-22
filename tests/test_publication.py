@@ -262,7 +262,7 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(manifest(state)['degraded'], degraded)
                 self.assertNotIn('CANARY', logs.getvalue())
                 for path in (root / '_site').rglob('*'):
-                    if path.is_file(): self.assertNotIn('CANARY', path.read_text())
+                    if path.is_file(): self.assertNotIn(b'CANARY', path.read_bytes())
 
 
 if __name__ == "__main__":
