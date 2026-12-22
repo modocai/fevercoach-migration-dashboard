@@ -117,3 +117,12 @@ class MetricsTest(unittest.TestCase):
         self.assertIn("화면 미검사", panel(qa, NOW))
         row["pairs"] = 12
         self.assertIn("표본 검사 통과", panel(qa, NOW))
+
+    def test_noncanonical_time_cannot_displace_cached_results(self):
+        compact = client(sample("2026-10-23T15550000Z"))
+        self.assertIsNone(collect(compact, None, NOW))
+        previous = {"qa": {"runs": [sample()], "retained": False}}
+        for at in ("2026-10-23T15550000Z", "2026-10-23T15:01:00Z"):
+            result = collect(client(sample(at)), previous, NOW)
+            self.assertTrue(result["retained"])
+            self.assertEqual(result["runs"], previous["qa"]["runs"])

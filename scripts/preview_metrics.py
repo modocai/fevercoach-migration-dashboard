@@ -47,7 +47,9 @@ def validate(row, now):
     require(type(row["run"]) is int and 0 < row["run"] < 10**16, "invalid run")
     require(
         isinstance(row["at"], str)
-        and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z", row["at"])
+        and re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", row["at"]
+        )
         and timestamp(row["at"]) <= timestamp(now) + timedelta(minutes=2),
         "invalid QA time",
     )
@@ -98,7 +100,10 @@ def validate_history(qa, now):
     require(type(runs) is list and 1 <= len(runs) <= 2, "invalid QA runs")
     for run in runs:
         validate(run, now)
-    require(len(runs) == 1 or runs[0]["at"] > runs[1]["at"], "invalid QA order")
+    require(
+        len(runs) == 1 or timestamp(runs[0]["at"]) > timestamp(runs[1]["at"]),
+        "invalid QA order",
+    )
     return qa
 
 
