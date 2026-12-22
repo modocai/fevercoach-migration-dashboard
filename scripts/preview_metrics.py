@@ -3,6 +3,7 @@
 import base64
 import json
 import re
+import subprocess
 from datetime import timedelta, timezone
 
 from dashboard_data import require, timestamp
@@ -115,7 +116,17 @@ def collect(client, previous, now):
         if prior and latest == prior[0]:
             return {"runs": prior, "retained": False}
         return validate_history({"runs": [latest] + prior[:1], "retained": False}, now)
-    except (FetchError, ValueError, TypeError, KeyError, OverflowError, AttributeError):
+    except (
+        OSError,
+        subprocess.TimeoutExpired,
+        RecursionError,
+        FetchError,
+        ValueError,
+        TypeError,
+        KeyError,
+        OverflowError,
+        AttributeError,
+    ):
         return {"runs": prior, "retained": True} if prior else None
 
 
@@ -152,18 +163,24 @@ def panel(qa, now):
     total = sum(x[0] for x in row["languages"].values())
     passed, warn, _ = map(sum, zip(*row["clicks"].values()))
     checks = passed + warn + failed
-    stale = timestamp(now) - timestamp(row["at"]) > timedelta(days=1)
+    stale = timestamp(now) - timestamp(row["at"]) >= timedelta(days=1)
     stamp = (
         timestamp(row["at"])
         .astimezone(timezone(timedelta(hours=9)))
         .strftime("%Y.%m.%d %H:%M")
     )
     if qa["retained"]:
-        status = "갱신 실패 · 이전 결과"
+        status = (
+            "갱신 실패 · 24시간 경과 · 재검사 필요"
+            if stale
+            else "갱신 실패 · 이전 결과"
+        )
     elif stale:
         status = "24시간 경과 · 재검사 필요"
     elif missing or failed or row["errors"] or row["incomplete"] or row["broken"]:
         status = "전환 보류"
+    elif not row["pairs"]:
+        status = "화면 미검사 · 재검사 필요"
     else:
         status = "경고 확인 필요" if warn else "표본 검사 통과"
     tone = " good" if status == "표본 검사 통과" else ""

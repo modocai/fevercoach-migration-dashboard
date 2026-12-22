@@ -88,3 +88,32 @@ class MetricsTest(unittest.TestCase):
         state["qa"]["runs"][0]["broken"] = 2
         with self.assertRaises(ValueError):
             validate_state(state, PLAN)
+
+    def test_timeout_keeps_previous_and_shows_stale_state(self):
+        import subprocess
+
+        for failure in (subprocess.TimeoutExpired("gh", 120), OSError("unavailable")):
+            api = Mock()
+            api.api.side_effect = failure
+            self.assertIsNone(collect(api, None, NOW))
+            previous = {
+                "qa": {"runs": [sample("2026-10-22T16:00:00Z")], "retained": False}
+            }
+            qa = collect(api, previous, NOW)
+            self.assertTrue(qa["retained"])
+            self.assertIn("갱신 실패", panel(qa, NOW))
+            self.assertIn("재검사 필요", panel(qa, NOW))
+
+    def test_pass_requires_visual_coverage(self):
+        row = sample()
+        row.update(
+            languages={lang: [10, 10, 0, 0] for lang in LANGS},
+            clicks={"390": [30, 0, 0], "1440": [30, 0, 0]},
+            not_found=0,
+            errors=0,
+            pairs=0,
+        )
+        qa = {"runs": [row], "retained": False}
+        self.assertIn("화면 미검사", panel(qa, NOW))
+        row["pairs"] = 12
+        self.assertIn("표본 검사 통과", panel(qa, NOW))
