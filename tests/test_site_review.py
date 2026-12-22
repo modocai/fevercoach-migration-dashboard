@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from audit_public_seo import assess, route
+from audit_public_seo import assess, collect_target_paths, route
 from dashboard_data import ROOT, read_json
 from site_review import FIELDS, REVIEW_IMAGES, visual_review
 
@@ -85,3 +85,39 @@ class SiteReviewTests(unittest.TestCase):
                 self.assertEqual(asset in REVIEW_IMAGES, check['at'] is not None)
                 if check['status'] == 'fix':
                     self.assertTrue(check['note'])
+
+    def test_collect_target_paths_accepts_core_sitemap_and_rejects_unexpected(self):
+        index = (
+            b'<?xml version="1.0" encoding="UTF-8"?>'
+            b'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            b'<sitemap><loc>https://www.fevercoach.us/sitemaps/en/1.xml</loc></sitemap>'
+            b'<sitemap><loc>https://www.fevercoach.us/sitemaps/core.xml</loc></sitemap>'
+            b'</sitemapindex>'
+        )
+        children = {
+            '/sitemaps/en/1.xml': (
+                b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                b'<url><loc>https://www.fevercoach.us/post/example</loc></url>'
+                b'</urlset>'
+            ),
+            '/sitemaps/core.xml': (
+                b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                b'<url><loc>https://www.fevercoach.us/</loc></url>'
+                b'<url><loc>https://www.fevercoach.us/blog</loc></url>'
+                b'</urlset>'
+            ),
+        }
+        self.assertEqual(collect_target_paths(index, children.__getitem__), {'/post/example'})
+
+        for bad_loc in (
+            'https://www.fevercoach.us/sitemaps/other.xml',
+            'https://www.fevercoach.us/sitemaps/en/bad.xml',
+            'https://evil.example/sitemaps/core.xml',
+        ):
+            with self.subTest(bad_loc=bad_loc):
+                bad_index = (
+                    f'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                    f'<sitemap><loc>{bad_loc}</loc></sitemap></sitemapindex>'
+                ).encode()
+                with self.assertRaisesRegex(ValueError, 'Unexpected target sitemap'):
+                    collect_target_paths(bad_index, children.__getitem__)

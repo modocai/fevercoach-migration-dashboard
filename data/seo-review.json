@@ -1,25 +1,25 @@
 {
   "homes": {
     "/": {
-      "checked_at": "2026-12-02T20:40:26+00:00",
+      "checked_at": "2026-12-22T04:49:53+00:00",
       "route": "pass",
-      "title": "fix",
-      "description": "fix",
-      "image": "fix",
-      "canonical": "unknown",
+      "title": "pass",
+      "description": "pass",
+      "image": "unknown",
+      "canonical": "pass",
       "hreflang": "fix"
     },
     "/es": {
-      "checked_at": "2026-12-02T20:40:26+00:00",
+      "checked_at": "2026-12-22T04:49:53+00:00",
       "route": "pass",
-      "title": "fix",
-      "description": "fix",
-      "image": "fix",
-      "canonical": "unknown",
+      "title": "pass",
+      "description": "pass",
+      "image": "unknown",
+      "canonical": "pass",
       "hreflang": "fix"
     },
     "/fr": {
-      "checked_at": "2026-12-02T20:57:19+00:00",
+      "checked_at": "2026-12-22T04:55:37+00:00",
       "route": "fix",
       "title": "unknown",
       "description": "unknown",
@@ -28,16 +28,16 @@
       "hreflang": "unknown"
     },
     "/ko": {
-      "checked_at": "2026-12-02T20:40:26+00:00",
+      "checked_at": "2026-12-22T04:55:37+00:00",
       "route": "pass",
       "title": "pass",
       "description": "pass",
-      "image": "fix",
-      "canonical": "unknown",
+      "image": "unknown",
+      "canonical": "pass",
       "hreflang": "fix"
     },
     "/vi": {
-      "checked_at": "2026-12-02T21:06:13+00:00",
+      "checked_at": "2026-12-22T05:07:00+00:00",
       "route": "fix",
       "title": "unknown",
       "description": "unknown",
@@ -46,7 +46,7 @@
       "hreflang": "unknown"
     },
     "/zh": {
-      "checked_at": "2026-12-02T21:06:20+00:00",
+      "checked_at": "2026-12-22T05:07:01+00:00",
       "route": "fix",
       "title": "unknown",
       "description": "unknown",
@@ -55,60 +55,54 @@
       "hreflang": "unknown"
     }
   },
-  "blog_count": 4090,
-  "sitemap_count": 1376,
-  "sitemap_sha256": "a68ed6cd96e9c81010de6b63a6947ee1bfa06d06d6b67a139e1a07c5fc41eae0",
+  "blog_count": 4318,
+  "sitemap_count": 1414,
+  "sitemap_sha256": "f19806212e41d9ac95e31e51a2c2b37be6f8ee49f71ab1334b233620738a7fc4",
   "unavailable_sources": 0,
-  "start": "2026-12-02T20:40:26+00:00",
-  "end": "2026-12-02T21:06:42+00:00",
+  "start": "2026-12-22T04:49:53+00:00",
+  "end": "2026-12-22T05:08:32+00:00",
   "totals": {
     "route": {
-      "pass": 3796,
-      "fix": 244,
-      "unknown": 50
+      "pass": 3844,
+      "fix": 472,
+      "unknown": 2
     },
     "title": {
       "pass": 3845,
-      "unknown": 244,
+      "unknown": 472,
       "fix": 1
     },
     "description": {
       "pass": 3846,
-      "unknown": 244
+      "unknown": 472
     },
     "image": {
-      "fix": 3838,
-      "unknown": 244,
+      "unknown": 4310,
       "na": 8
     },
     "canonical": {
-      "unknown": 4090
+      "pass": 3846,
+      "unknown": 472
     },
     "hreflang": {
       "pass": 1519,
-      "unknown": 349,
+      "unknown": 577,
       "fix": 2222
     }
   },
   "examples": {
     "route": [
+      "/es/post/acetaminofen-3-horas-error-ninos",
       "/es/post/alta-por-neumonia-radiografia-sin-mejoria",
       "/es/post/analisis-sangre-petequias-fractura-ninos",
       "/es/post/antipireticos-fiebre-bebe-solo-rinon",
-      "/es/post/bebe-duerme-mucho-de-repente",
-      "/es/post/child-swallowed-button-battery-what-to-do-es"
+      "/es/post/aumento-tos-ninos-antibioticos-neumonia"
     ],
     "title": [
       "/post/a-caregiver-s-guide-for-when-a-child-has-a-fever-but-no-thermometer-is-available"
     ],
     "description": [],
-    "image": [
-      "/es/post/a-que-hora-dar-antibiotico-noche-bebe",
-      "/es/post/abrir-capsula-ramnos-ninos",
-      "/es/post/acción-requerida-complete-la-migración-de-su-cuenta-antes-del-25-de-enero",
-      "/es/post/acetaminofen-reenvasado-dos-meses-seguro",
-      "/es/post/adenoides-agrandadas-ninos-pueden-reducirse"
-    ],
+    "image": [],
     "canonical": [],
     "hreflang": [
       "/es/post/aislar-hermanos-influenza-a",
@@ -120,7 +114,6 @@
   },
   "target_http": {
     "200": 3846,
-    "404": 244
-  },
-  "canonical_evidence_pending": true
+    "404": 472
+  }
 }

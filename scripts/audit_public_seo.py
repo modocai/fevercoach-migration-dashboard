@@ -22,6 +22,7 @@ from xml.etree import ElementTree
 WIX = 'https://www.fevercoach.us'
 NEW = 'https://fevercoach-website.vercel.app'
 BLOG = re.compile(r'/(?:[a-z]{2}(?:-[A-Za-z]+)?/)?post/[^/?#]+/?\Z')
+TARGET_SITEMAP = re.compile(r'/sitemaps/(?:core|[a-z]{2}/[0-9]+)\.xml')
 CHECKS = ('route', 'title', 'description', 'image', 'canonical', 'hreflang')
 thread = local()
 
@@ -190,6 +191,19 @@ def write_results(pages, wanted, paths, output, summary, sitemap_hash):
     summary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
+def collect_target_paths(index_content, fetch_child):
+    target_paths = set()
+    for loc in ElementTree.fromstring(index_content).findall('{*}sitemap/{*}loc'):
+        child = route((loc.text or '').strip(), WIX)
+        if not child or not TARGET_SITEMAP.fullmatch(child):
+            raise ValueError('Unexpected target sitemap')
+        for entry in ElementTree.fromstring(fetch_child(child)).findall('{*}url/{*}loc'):
+            p = route((entry.text or '').strip(), WIX)
+            if p and BLOG.fullmatch(p):
+                target_paths.add(p)
+    return target_paths
+
+
 def main():
     import requests
     args = argparse.ArgumentParser()
@@ -212,17 +226,13 @@ def main():
     # Include the public test site's sitemap paths and confirm each against Wix.
     target_index = requests.get(NEW + '/sitemap.xml', timeout=30)
     target_index.raise_for_status()
-    target_paths = set()
-    for loc in ElementTree.fromstring(target_index.content).findall('{*}sitemap/{*}loc'):
-        child = route(loc.text, WIX)
-        if not child or not re.fullmatch(r'/sitemaps/[a-z]{2}/[0-9]+\.xml', child):
-            raise ValueError('Unexpected target sitemap')
+
+    def fetch_sitemap(child):
         response_child = requests.get(NEW + child, timeout=30)
         response_child.raise_for_status()
-        for entry in ElementTree.fromstring(response_child.content).findall('{*}url/{*}loc'):
-            p = route(entry.text, WIX)
-            if p and BLOG.fullmatch(p):
-                target_paths.add(p)
+        return response_child.content
+
+    target_paths = collect_target_paths(target_index.content, fetch_sitemap)
     homes = {'/', '/es', '/ko', '/fr', '/vi', '/zh'}
     source_paths = set(paths)
     wanted = paths | target_paths | homes
