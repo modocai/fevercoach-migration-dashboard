@@ -23,5 +23,5 @@ Agents working from the maintainer's machine will find the shared project guide 
 
 - Create worktrees inside this repository under `.worktrees/<short-name>/`, not under `/private/tmp`.
 - Do not push to `main` directly. Open a pull request.
-- Intern pull requests are reviewed and approved by two other interns, not by the maintainer.
+- The author of an intern pull request asks one other intern to review and approve it, not the maintainer.
 - Keep decisions in files and issues, not in a single agent's private memory.
