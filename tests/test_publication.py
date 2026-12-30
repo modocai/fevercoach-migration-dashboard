@@ -166,6 +166,8 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual({p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()}, FILES)
             html = (output / "index.html").read_text()
             self.assertEqual(html, (output / "migration-dashboard.html").read_text())
+            self.assertEqual((output / "compare.html").read_bytes(), (ROOT / "compare.html").read_bytes())
+            self.assertIn('href="compare.html"', html)
             self.assertIn(self.state["build_id"], html)
             self.assertIn('assets/auto-refresh.js?v=', html)
             validate_state(read_json(output / "state.json"), PLAN)
@@ -262,7 +264,7 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(manifest(state)['degraded'], degraded)
                 self.assertNotIn('CANARY', logs.getvalue())
                 for path in (root / '_site').rglob('*'):
-                    if path.is_file(): self.assertNotIn('CANARY', path.read_text())
+                    if path.is_file(): self.assertNotIn(b'CANARY', path.read_bytes())
 
 
 if __name__ == "__main__":

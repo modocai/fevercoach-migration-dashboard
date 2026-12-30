@@ -136,6 +136,12 @@ const server = http.createServer((req, res) => {
     local.on('request', req => { if (/^https?:/.test(req.url())) external.push(req.url()); });
     await local.goto(pathToFileURL(path.join(sites[1], 'index.html')).href);
     assert.equal(await local.locator('.row:visible').count(), await local.locator('.row[data-issue-state="open"]').count()); checks++;
+    await local.setViewportSize({width: 390, height: 844});
+    const gallery = local.locator('#visual-review');
+    assert.deepEqual(await gallery.locator('h3').allTextContents(), ['모바일', 'PC']); checks++;
+    await gallery.locator('summary').first().click();
+    await gallery.locator('img').first().evaluate(image => image.decode());
+    assert.equal(await local.evaluate(() => document.documentElement.scrollWidth > innerWidth), false); checks++;
     assert.deepEqual(external, []); checks++;
     await local.close();
     assert.deepEqual(errors, []); checks++;

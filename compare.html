@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FeverCoach · Wix와 나란히 보기</title>
+<style>
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #5d6b78;
+  --line: #dde3e8;
+  --accent: #e0562b;      /* mercury */
+  --accent-soft: #fbe3da;
+  --ok: #1f8a5b;  --ok-soft: #dcf1e6;
+  --doing: #2f6fb5; --doing-soft: #dfeaf7;
+  --bad: #c0352b; --bad-soft: #f8dedb;
+  --gate: #8a5a00; --gate-soft: #fbefd2;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11171d; --surface: #182029; --ink: #e6ebf0; --muted: #94a3b1; --line: #2a3542;
+  --accent: #f07a4f; --accent-soft: #3a2219;
+  --ok: #4cc28c; --ok-soft: #173326; --doing: #6aa5e8; --doing-soft: #182b40;
+  --bad: #ef7a70; --bad-soft: #3b1d1a; --gate: #e3b357; --gate-soft: #362a12;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11171d; --surface: #182029; --ink: #e6ebf0; --muted: #94a3b1; --line: #2a3542;
+  --accent: #f07a4f; --accent-soft: #3a2219;
+  --ok: #4cc28c; --ok-soft: #173326; --doing: #6aa5e8; --doing-soft: #182b40;
+  --bad: #ef7a70; --bad-soft: #3b1d1a; --gate: #e3b357; --gate-soft: #362a12;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5; }
+a { color: var(--doing); }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font: inherit; font-size: 13px; font-weight: 600; background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.sm { min-height: 32px; padding: 0 10px; }
+.btn.primary, .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.app { display: flex; flex-direction: column; height: 100dvh; }
+header { padding: 16px; display: grid; gap: 10px; }
+.head-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.back { font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 0; letter-spacing: -0.01em; }
+.desc { margin: 0; font-size: 13px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+#path-form, .widths { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#path-form label, .chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+select, #path { min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; }
+#path { width: 160px; max-width: 100%; font-family: var(--font-num); }
+#width { width: 120px; accent-color: var(--accent); cursor: pointer; }
+#width-out { min-width: 50px; text-align: right; font-size: 13px; }
+.chk { cursor: pointer; user-select: none; }
+.chk input { accent-color: var(--accent); cursor: pointer; }
+
+.panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px 16px; }
+.pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; gap: 6px; }
+.pane-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 8px; min-width: 0; }
+.pane-head strong, .pane-scale, .pane-status, .pane-ext { flex-shrink: 0; white-space: nowrap; }
+.pane-url { flex: 1; min-width: 0; font-family: var(--font-num); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pane-scale, .pane-status { font-size: 12px; }
+.pane-ext { text-decoration: none; font-weight: 600; }
+.pane-ext:hover { text-decoration: underline; }
+.viewport { position: relative; overflow-y: auto; overflow-x: hidden; overflow-anchor: none; flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.sizer { position: relative; margin: 0 auto; }
+.sizer iframe { border: 0; display: block; position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="head-row">
+      <a class="back" href="index.html">← 대시보드로</a>
+      <h1>Wix와 나란히 보기</h1>
+      <p class="muted desc">왼쪽은 지금의 Wix 사이트, 오른쪽은 main에서 배포된 새 사이트입니다. 어긋나면 같이 스크롤을 끄고 한쪽을 맞춘 뒤 다시 켜면 됩니다.</p>
+    </div>
+    <div class="toolbar">
+      <form id="path-form">
+        <label>페이지 <select id="preset"><option value="">직접 입력</option></select></label>
+        <input id="path" type="text" inputmode="url" spellcheck="false" autocomplete="off" aria-label="경로 또는 주소" placeholder="/blog">
+        <button class="btn sm" type="submit">열기</button>
+      </form>
+      <div class="widths" role="group" aria-label="너비">
+        <button class="btn sm" type="button" data-w="320" aria-pressed="false">320</button><button class="btn sm" type="button" data-w="390" aria-pressed="false">390</button><button class="btn sm" type="button" data-w="768" aria-pressed="false">768</button>
+        <button class="btn sm" type="button" data-w="1024" aria-pressed="false">1024</button><button class="btn sm" type="button" data-w="1280" aria-pressed="false">1280</button><button class="btn sm" type="button" data-w="1440" aria-pressed="true">1440</button>
+        <input id="width" type="range" min="320" max="1440" step="1" value="1440" aria-label="너비 직접 조절">
+        <output id="width-out" class="num" for="width">1440px</output>
+      </div>
+      <label class="chk"><input type="checkbox" id="link" checked> 같이 스크롤</label>
+      <button class="btn sm" type="button" id="reload">↺ 새로고침</button>
+    </div>
+  </header>
+  <main class="panes">
+    <section class="pane" id="pane-wix" aria-label="Wix 사이트">
+      <div class="pane-head"><strong>Wix</strong><span class="pane-scale muted"></span><span class="pane-url muted"></span><span class="pane-status muted" role="status"></span><a class="pane-ext" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a></div>
+      <div class="viewport"><div class="sizer"><iframe title="Wix 화면" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe></div></div>
+    </section>
+    <section class="pane" id="pane-new" aria-label="새 사이트">
+      <div class="pane-head"><strong>새 사이트</strong><span class="pane-scale muted"></span><span class="pane-url muted"></span><span class="pane-status muted" role="status"></span><a class="pane-ext" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a></div>
+      <div class="viewport"><div class="sizer"><iframe title="새 사이트 화면" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe></div></div>
+    </section>
+  </main>
+</div>
+<script>
+const WIX = 'https://www.fevercoach.us';
+const NEW = 'https://fevercoach-website.vercel.app';
+const HOSTS = [WIX, 'https://fevercoach.us', NEW];
+const PAGES = [
+  { group: '홈', label: '영어', path: '/' },
+  { group: '홈', label: '스페인어', path: '/es' },
+  { group: '홈', label: '한국어', path: '/ko' },
+  { group: '블로그 목록', label: '영어', path: '/blog' },
+  { group: '블로그 목록', label: '스페인어', path: '/es/blog' },
+  { group: '블로그 목록', label: '한국어', path: '/ko/blog' },
+  { group: '랜딩', label: '영어', path: '/landing' },
+  { group: '랜딩', label: '스페인어', path: '/es/landing' },
+  { group: '랜딩', label: '한국어', path: '/ko/landing' },
+  { group: '개인정보 처리방침', label: '영어', path: '/privacy-policy' },
+  { group: '개인정보 처리방침', label: '스페인어', path: '/es/privacy-policy' },
+  { group: '개인정보 처리방침', label: '한국어', path: '/ko/privacy-policy' },
+  { group: '블로그 글', label: '영어 (영상)', path: '/post/knocked-out-tooth-kids' },
+  { group: '블로그 글', label: '영어 (이미지)', path: '/post/child-flu-shot-runny-nose' },
+  { group: '블로그 글', label: '스페인어', path: '/es/post/vacuna-gripe-mocos-rinitis-alergica' },
+  { group: '블로그 글', label: '한국어', path: '/ko/post/아이-콧물-독감-예방접종-기준' },
+];
+const H = 24000;
+const $ = (s, root = document) => root.querySelector(s);
+const presetEl = $('#preset'), pathForm = $('#path-form'), pathInput = $('#path');
+const widthBtns = [...document.querySelectorAll('[data-w]')], widthRange = $('#width'), widthOut = $('#width-out');
+const linkBox = $('#link'), reloadBtn = $('#reload');
+
+function initPane(id) {
+  const el = $(id);
+  const p = {
+    vp: $('.viewport', el), sizer: $('.sizer', el), frame: $('iframe', el),
+    scaleEl: $('.pane-scale', el), urlEl: $('.pane-url', el), statusEl: $('.pane-status', el), extEl: $('.pane-ext', el),
+    url: '', scale: 0,
+  };
+  p.frame.addEventListener('load', () => { p.statusEl.textContent = ''; });
+  return p;
+}
+const wixPane = initPane('#pane-wix'), newPane = initPane('#pane-new');
+
+for (const page of PAGES) {
+  presetEl.appendChild(Object.assign(document.createElement('option'), {
+    value: page.path,
+    textContent: `${page.group} · ${page.label}`,
+  }));
+}
+
+function cleanPath(text) {
+  if (typeof text !== 'string') return null;
+  const s = text.trim();
+  if (!s || /[\x5c\s\x00-\x1f\x7f]/.test(s)) return null;
+  try {
+    const u = new URL(s, NEW);
+    // '/..//host' normalizes to the pathname '//host', which would name a host when resolved again.
+    if (!HOSTS.includes(u.origin) || u.pathname.startsWith('//')) return null;
+    if (u.searchParams.has('showMobileView')) u.searchParams.delete('showMobileView');
+    return u.pathname + u.search;
+  } catch { return null; }
+}
+function buildUrl(origin, path, mobile) {
+  // Copy only the path and query onto the fixed origin, so a typed path can never choose the host.
+  const p = new URL(path, NEW), u = new URL(origin);
+  u.pathname = p.pathname;
+  u.search = p.search;
+  if (mobile) u.searchParams.set('showMobileView', 'true');
+  return u.href;
+}
+function setPaneUrl(p, url) {
+  p.url = url;
+  p.urlEl.textContent = url;
+  p.urlEl.title = url;
+  p.extEl.href = url;
+  p.statusEl.textContent = '불러오는 중…';
+  p.frame.src = url;
+}
+
+let state = { path: '/', w: 1440 }, offset = 0, layoutRaf = 0;
+
+// A scroll we set fires its scroll event a frame later. Remember the position we set, so that echo is
+// recognized by its value and never synced back; a timed lock clears before the echo arrives.
+function setTop(vp, y) {
+  vp.scrollTop = y;
+  vp.echo = vp.scrollTop;
+}
+function resetScroll() {
+  setTop(wixPane.vp, 0);
+  setTop(newPane.vp, 0);
+  offset = 0;
+}
+function syncAddress() {
+  const q = new URLSearchParams({ path: state.path, w: String(state.w), link: linkBox.checked ? '1' : '0' });
+  const next = '?' + q.toString();
+  if (location.search !== next) { try { history.replaceState(null, '', next); } catch {} }
+}
+function layoutPane(p, frameW, scale, sizerW) {
+  const prev = p.scale, pageY = prev ? p.vp.scrollTop / prev : null;
+  p.frame.style.width = frameW + 'px';
+  p.frame.style.height = H + 'px';
+  p.frame.style.transform = `scale(${scale})`;
+  p.sizer.style.width = Math.round(sizerW) + 'px';
+  p.sizer.style.height = Math.round(H * scale) + 'px';
+  p.scale = scale;
+  if (pageY !== null && prev !== scale) setTop(p.vp, pageY * scale);
+}
+function layout() {
+  const w = state.w, mobile = w < 768, wixW = wixPane.vp.clientWidth, newW = newPane.vp.clientWidth;
+  if (wixW <= 0 || newW <= 0) return;
+  const wixS = Math.min(1, wixW / w), newS = Math.min(1, newW / w);
+  layoutPane(wixPane, mobile ? 320 : w, mobile ? wixS * w / 320 : wixS, w * wixS);
+  layoutPane(newPane, w, newS, w * newS);
+  wixPane.scaleEl.textContent = `${mobile ? '휴대폰' : '데스크톱'} 화면 · ${mobile ? 320 : w}px · ${Math.round(wixPane.scale * 100)}%`;
+  newPane.scaleEl.textContent = `${w}px · ${Math.round(newPane.scale * 100)}%`;
+  offset = wixPane.vp.scrollTop - newPane.vp.scrollTop;
+}
+function updateWidthUi(w) {
+  widthRange.value = String(w);
+  widthOut.textContent = w + 'px';
+  for (const btn of widthBtns) btn.setAttribute('aria-pressed', String(Number(btn.dataset.w) === w));
+}
+function applyWidth(w, batch) {
+  state.w = Math.min(1440, Math.max(320, Math.round(w)));
+  updateWidthUi(state.w);
+  const run = () => {
+    const wixUrl = buildUrl(WIX, state.path, state.w < 768);
+    if (wixPane.url && wixPane.url !== wixUrl) setPaneUrl(wixPane, wixUrl);
+    layout();
+    syncAddress();
+  };
+  cancelAnimationFrame(layoutRaf);
+  if (batch) layoutRaf = requestAnimationFrame(run);
+  else run();
+}
+function loadPath(raw, updateHistory) {
+  const cleaned = cleanPath(raw);
+  pathInput.setCustomValidity(cleaned ? '' : 'FeverCoach 사이트의 주소나 경로만 열 수 있습니다');
+  if (!cleaned) { pathInput.reportValidity(); return false; }
+  state.path = cleaned;
+  const match = PAGES.find((p) => cleanPath(p.path) === cleaned);
+  presetEl.value = match ? match.path : '';
+  pathInput.value = match ? match.path : cleaned;
+  resetScroll();
+  setPaneUrl(wixPane, buildUrl(WIX, cleaned, state.w < 768));
+  setPaneUrl(newPane, buildUrl(NEW, cleaned, false));
+  if (updateHistory) syncAddress();
+  return true;
+}
+function onScroll(src, dst, sign) {
+  if (src.echo !== undefined && Math.abs(src.scrollTop - src.echo) < 1) return;
+  src.echo = undefined;
+  if (linkBox.checked) setTop(dst, Math.max(0, src.scrollTop + sign * offset));
+}
+
+wixPane.vp.addEventListener('scroll', () => onScroll(wixPane.vp, newPane.vp, -1), { passive: true });
+newPane.vp.addEventListener('scroll', () => onScroll(newPane.vp, wixPane.vp, 1), { passive: true });
+presetEl.addEventListener('change', () => {
+  if (!presetEl.value) { pathInput.focus(); pathInput.select(); return; }
+  pathInput.value = presetEl.value;
+  loadPath(presetEl.value, true);
+});
+pathInput.addEventListener('input', () => pathInput.setCustomValidity(''));
+pathForm.addEventListener('submit', (e) => { e.preventDefault(); loadPath(pathInput.value, true); });
+for (const btn of widthBtns) btn.addEventListener('click', () => applyWidth(Number(btn.dataset.w), false));
+widthRange.addEventListener('input', () => applyWidth(Number(widthRange.value), true));
+linkBox.addEventListener('change', () => {
+  if (linkBox.checked) offset = wixPane.vp.scrollTop - newPane.vp.scrollTop;
+  syncAddress();
+});
+reloadBtn.addEventListener('click', () => {
+  setPaneUrl(wixPane, buildUrl(WIX, state.path, state.w < 768));
+  setPaneUrl(newPane, buildUrl(NEW, state.path, false));
+});
+const ro = new ResizeObserver(() => { cancelAnimationFrame(layoutRaf); layoutRaf = requestAnimationFrame(layout); });
+ro.observe(wixPane.vp);
+ro.observe(newPane.vp);
+
+const q = new URLSearchParams(location.search);
+const parsedW = parseInt(q.get('w'), 10);
+state.w = Number.isFinite(parsedW) ? Math.min(1440, Math.max(320, parsedW)) : 1440;
+linkBox.checked = q.get('link') !== '0';
+updateWidthUi(state.w);
+loadPath((q.get('path') && cleanPath(q.get('path'))) || '/', false);
+layout();
+</script>
+</body>
+</html>

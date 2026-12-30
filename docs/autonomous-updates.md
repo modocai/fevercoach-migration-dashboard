@@ -95,3 +95,11 @@ Python 테스트는 공개 필드 선별, 미승인 원본 거부, 복원·보�
 실제 환경 secret 제한, Pages 전환, 원본 인증, 운영 CDN과 예약 실행은 관리자 설정·승인 후 별도로 확인해야 한다. 로컬 테스트 통과를 운영 연동 완료로 보고하지 않는다.
 
 공식 근거: [Pages 사용자 지정 워크플로](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [예약 실행 제한](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [Actions 보안](https://docs.github.com/en/actions/reference/security/secure-use), [PAT 관리](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+
+## 프리뷰 QA 요약
+
+Pages 자동 발행 시 웹사이트의 qa-snapshots 브랜치에서 summary.json 한 파일을 기존 Contents 읽기 권한으로 조회한다. 웹사이트 main의 Preview QA summary가 Vercel 배포 성공 확인 후 이 브랜치에 집계만 기록한다. CMS 데이터만 바뀐 경우에는 웹사이트의 해당 워크플로를 main에서 수동 실행한 뒤 대시보드의 Publish current migration progress를 실행하거나 다음 정기 발행을 기다린다. 두 실행은 별도라 배포 직후에는 이전 결과가 보일 수 있다.
+
+공개 필드는 검사 시각, 기준 커밋, 실행 번호, 언어별 경로 개수, 기기별 클릭 개수, HTTP와 화면 집계뿐이다. 임의 문자열, 경로, 이미지, 로그는 허용하지 않는다. state.json의 선택 필드 qa에는 현재와 직전 게시 결과를 최대 두 건 유지한다. 잘못된 입력과 과거로 돌아간 결과는 게시하지 않고 이전 수치에 갱신 실패를 붙인다. 처음부터 자료가 없으면 미확인으로 표시한다. 검사 후 24시간이 지나면 발행 시점 기준 재검사를 표시한다. Discord 메시지와 기존 콘텐츠 완성률 산식은 바꾸지 않는다.
+
+이 섹션은 자동 발행 산출물에만 들어간다. 정적 템플릿과 저장소의 수동 스냅샷은 기존대로 유지한다. qa 필드를 모르는 옛 배포 코드로 복구할 경우에는 이전 state.json 검증이 실패할 수 있으므로 선택 필드 검증 코드를 유지한다.
